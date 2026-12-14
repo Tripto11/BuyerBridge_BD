@@ -1,0 +1,22 @@
+
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f8f6;color:#17251b}
+a{color:inherit;text-decoration:none}.top{background:#0b6b3a;color:#fff;padding:6px 20px;font-size:13px;display:flex;gap:24px}
+header{background:#fff;display:flex;align-items:center;gap:18px;padding:14px 20px;position:sticky;top:0;z-index:5;box-shadow:0 1px 8px #0001;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px}.logo span{color:#0b6b3a}.bb{background:#0b6b3a;color:#fff;border-radius:50%;padding:8px}
+.search{flex:1;display:flex}.search input{flex:1;padding:11px;border:2px solid #0b6b3a;border-radius:24px 0 0 24px}
+.search button,.btn{background:#0b6b3a;color:#fff;border:0;padding:11px 18px;border-radius:24px;cursor:pointer;font-weight:700}
+.search button{border-radius:0 24px 24px 0}.btn2{background:#fff;color:#0b6b3a;border:1px solid #0b6b3a;padding:10px 16px;border-radius:24px;font-weight:700;cursor:pointer}
+nav{background:#fff;padding:8px 20px;display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #eee}
+.wrap{max-width:1220px;margin:auto;padding:20px}.hero{background:url('/img/hero-port.webp') center/cover;border-radius:20px;color:#fff;padding:56px 34px}
+.hero h1{font-size:42px;margin:0 0 10px;text-shadow:0 2px 12px #0009}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;transition:.25s}.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#fff}.price{color:#0b6b3a;font-weight:800;font-size:20px}
+.badge{background:#e33;color:#fff;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}.stars{color:#f5a623}
+.ship{display:flex;gap:14px;overflow-x:auto;padding:10px 0}.country{min-width:130px;text-align:center;background:#fff;border-radius:14px;padding:8px;position:relative}
+.country img.photo{width:100%;height:74px;object-fit:cover;border-radius:10px}.country img.flag{width:34px;height:34px;border-radius:50%;border:2px solid #fff;position:absolute;top:58px;left:12px;object-fit:cover}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:11px;border-bottom:1px solid #eee;text-align:left}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;margin:6px 0 14px}
+.form{max-width:620px;margin:auto;background:#fff;padding:26px;border-radius:18px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.hero h1{font-size:30px}}
+.msg{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;max-width:75%}.msg.ai{background:#e7f5ec;margin-left:auto}
+footer{background:#0d2b1a;color:#fff;padding:28px 20px;margin-top:40px}

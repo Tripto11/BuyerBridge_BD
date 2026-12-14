@@ -1,0 +1,14 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div th:replace="~{fragments::header}"></div><div class="wrap">
+<div class="hero"><h1>Bangladesh to global buyers</h1><p>Verified Bangladeshi exporters, escrow-protected orders, shipment tracking.</p>
+<a class="btn" href="/register?type=supplier">I sell from Bangladesh</a> <a class="btn2" href="/register?type=buyer">I buy from Bangladesh</a>
+<a class="btn2" href="/rfqs">Post what I need</a></div>
+<h2>Global Shipping Services</h2><div class="ship"><div class="country" th:each="c:${countries}">
+<img class="photo" th:src="@{/img/{i}(i=${c[2]})}"><img class="flag" th:src="@{https://flagcdn.com/w80/{code}.png(code=${c[1]})}">
+<div style="margin-top:18px"><b th:text="${c[0]}"></b></div></div></div>
+<div th:each="e:${sections}"><h2><span th:text="${e.key}"></span> <a th:href="@{/products(cat=${e.key})}">View all →</a></h2>
+<div class="grid"><div th:each="p:${e.value}" th:replace="~{fragments::card(${p})}"></div></div></div>
+<h2>Verified companies</h2><div class="grid"><div class="card" th:each="s:${suppliers}">
+<h3 th:text="${s.company}"></h3><p th:text="${s.city}+', Bangladesh · '+${s.workers}+' workers'"></p>
+<p>✓ Verified · ★ <span th:text="${s.rating}"></span></p><a class="btn2" th:href="@{/chat(supplier=${s.email})}">Message company</a></div></div>
+</div><footer>BuyerBridge BD — fair export trade for Bangladesh.</footer></body></html>

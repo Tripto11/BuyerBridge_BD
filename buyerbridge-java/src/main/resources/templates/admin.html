@@ -1,0 +1,5 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><h1>Admin</h1><p>Users: <span th:text="${#lists.size(users)}"></span> · Products: <span th:text="${#lists.size(products)}"></span> ·
+Orders: <span th:text="${#lists.size(orders)}"></span> · RFQs: <span th:text="${#lists.size(rfqs)}"></span></p>
+<table><tr><th>Email</th><th>Name</th><th>Role</th></tr><tr th:each="u:${users}"><td th:text="${u.email}"></td><td th:text="${u.name}"></td><td th:text="${u.roleLabel()}"></td></tr></table>
+</div></body></html>

@@ -1,0 +1,3 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><h1>Products</h1><p><a th:each="c:${cats}" th:href="@{/products(cat=${c})}"><button class="btn2" th:text="${c}"></button></a></p>
+<div class="grid"><div th:each="p:${products}" th:replace="~{fragments::card(${p})}"></div></div></div></body></html>

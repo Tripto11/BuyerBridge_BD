@@ -1,0 +1,14 @@
+<!DOCTYPE html><html xmlns:th='http://www.thymeleaf.org'><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:fragment="header"><div class="top"><span>Escrow-protected payment</span><span>Factory → port → your country</span></div>
+<header><a class="logo" href="/"><span class="bb">BB</span> BuyerBridge <span>BD</span></a>
+<form class="search" action="/products"><input name="q" placeholder="Search T-shirts, ilish, leather bags..."><button>Search</button></form>
+<a href="/cart">Cart</a><a th:if="${user==null}" href="/login"><b>Sign In / Register</b></a>
+<span th:if="${user!=null}"><b th:text="${user.name}"></b> (<span th:text="${user.roleLabel()}"></span>)
+<form method="post" action="/logout" style="display:inline"><button class="btn2">Sign out</button></form></span></header>
+<nav><a href="/">Home</a><a href="/products">Products</a><a href="/rfqs">Buyer requests</a>
+<a href="/products?cat=Native Goods">Native Goods</a><a href="/chat">Chat</a><a href="/orders">Orders</a></nav></div><div class="card" th:fragment="card(p)"><a th:href="@{/product/{id}(id=${p.id})}">
+<img th:src="@{/img/{i}(i=${p.image})}"><span class="badge" th:text="${p.badge}"></span>
+<h3 th:text="${p.name}"></h3><div class="stars">★★★★★ <span th:text="${p.rating}"></span> (<span th:text="${p.reviews}"></span> reviews)</div>
+<div th:text="${p.sold}+' sold · MOQ '+${p.moq}+' '+${p.unit}"></div>
+<div class="price">$<span th:text="${p.price}"></span> / <span th:text="${p.unit}"></span></div></a>
+<form method="post" action="/cart/add"><input type="hidden" name="productId" th:value="${p.id}">
+<input type="hidden" name="qty" th:value="${p.moq}"><button class="btn">Add to Cart</button></form></div></body></html>

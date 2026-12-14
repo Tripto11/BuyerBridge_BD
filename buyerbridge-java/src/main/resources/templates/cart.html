@@ -1,0 +1,5 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><h1>Your cart</h1><table><tr><th>Product</th><th>Qty</th><th>Total</th></tr>
+<tr th:each="r:${rows}"><td th:text="${r[0].name}"></td><td th:text="${r[1]}"></td><td>$<span th:text="${r[2]}"></span></td></tr></table>
+<h3>Total: $<span th:text="${total}"></span> · Escrow protected (30/40/30)</h3>
+<form method="post" action="/orders/checkout"><button class="btn">Order with escrow</button></form></div></body></html>

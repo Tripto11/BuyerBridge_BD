@@ -1,0 +1,17 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><p>Home &gt; Products &gt; <span th:text="${p.category}"></span> &gt; Product Details</p>
+<div class="cols"><div><img style="width:100%;border-radius:18px;background:#fff" th:src="@{/img/{i}(i=${p.image})}"></div>
+<div><span class="badge" th:text="${p.badge}"></span><h1 th:text="${p.name}"></h1>
+<div class="stars">★★★★★ <span th:text="${p.rating}"></span> (<span th:text="${p.reviews}"></span> reviews) · <span th:text="${p.sold}"></span> sold</div>
+<p th:text="${p.supplier.company}+', '+${p.supplier.city}+' store · ✓ Verified'"></p>
+<div class="price">$<span th:text="${p.price}"></span> / <span th:text="${p.unit}"></span> · MOQ <span th:text="${p.moq}"></span></div>
+<p th:text="${p.description}"></p><p>Service: production ready in <span th:text="${p.leadDays}"></span> days · escrow protected · sample available</p>
+<form method="post" action="/cart/add"><input type="hidden" name="productId" th:value="${p.id}">
+<label>Quantity</label><input type="number" name="qty" th:value="${p.moq}" th:min="${p.moq}">
+<button class="btn">Buy Now / Add to Cart</button></form>
+<a class="btn2" th:href="@{/chat(supplier=${p.supplier.email})}">Message this company</a>
+<h3>Shipping Method</h3><p>By Air / Sea Cargo · Chattogram Port → your country · Est. 25-35 days · tracking in Orders</p>
+<h3>Seller information</h3><p th:text="${p.supplier.company}"></p><p>Delivery &amp; Shipping ★★★★☆ · Product Accuracy ★★★★★ · Communication ★★★★☆</p>
+</div></div><h2>Specifications</h2><table><tr th:each="s:${specs}"><td th:text="${s[0]}"></td><td th:text="${s[1]}"></td></tr></table>
+<h2>Related products</h2><div class="grid"><div th:each="r:${related}" th:replace="~{fragments::card(${r})}"></div></div>
+</div></body></html>

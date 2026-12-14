@@ -1,0 +1,7 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><h1>Chat</h1><p><a th:each="s:${suppliers}" th:href="@{/chat(supplier=${s.email})}"><button class="btn2" th:text="${s.company}"></button></a></p>
+<div th:if="${supplier!=null}"><div th:each="msg:${messages}" th:class="${msg.aiReply?'msg ai':'msg'}">
+<span th:if="${msg.aiReply}">✦ AI auto-reply<br></span><span th:text="${msg.text}"></span></div>
+<form method="post" action="/chat/send"><input type="hidden" name="supplier" th:value="${supplier}">
+<input name="text" placeholder="Ask price, MOQ, sample, delivery..." required><button class="btn">Send</button></form></div>
+</div></body></html>

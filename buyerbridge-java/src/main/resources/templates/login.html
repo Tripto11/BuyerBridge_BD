@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><div class="form"><h1>Sign In</h1><p th:if="${param.error}" style="color:red">Wrong email or password.</p>
+<p th:if="${param.registered}" style="color:green">Account created. Please sign in.</p>
+<form method="post" action="/login"><label>Email</label><input name="email" type="email" required>
+<label>Password</label><input name="password" type="password" required><button class="btn">Sign In</button></form>
+<h3>What do you want to do?</h3><p><a class="btn2" href="/register?type=supplier">I sell from Bangladesh</a></p>
+<p><a class="btn2" href="/register?type=buyer">I buy from Bangladesh</a></p><p><a class="btn2" href="/rfqs">Post what I need</a></p>
+</div></div></body></html>

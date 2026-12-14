@@ -1,0 +1,5 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><h1>My Orders &amp; Tracking</h1><div class="card" th:each="o:${orders}">
+<h3 th:text="${o.product.name}"></h3><p>Qty <span th:text="${o.qty}"></span> · Total $<span th:text="${o.total}"></span> · Escrow held $<span th:text="${o.escrowHeld}"></span></p>
+<p>Status: <b th:text="${o.status}"></b></p><p>Tracking: <span th:text="${o.tracking}"></span> · ETA <span th:text="${o.eta}"></span></p>
+<p>Next step: supplier confirms production, then shipment tracking updates here.</p></div></div></body></html>

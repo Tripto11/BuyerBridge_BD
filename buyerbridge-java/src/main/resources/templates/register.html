@@ -1,0 +1,11 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuyerBridge BD</title><link rel="stylesheet" href="/css/style.css"></head><body><div th:replace="~{fragments::header}"></div>
+<div class="wrap"><div class="form"><h1>Create account</h1><p>Step 1: <b th:text="${type=='supplier'?'I sell from Bangladesh':'I buy from Bangladesh'}"></b></p>
+<p>Step 2: company details + password</p><p th:if="${error}" style="color:red" th:text="${error}"></p>
+<form method="post" action="/register"><input type="hidden" name="type" th:value="${type}">
+<label>Your name</label><input name="name" required><label>Company name</label><input name="company" required>
+<label>Email</label><input name="email" type="email" required><label>Phone</label><input name="phone" required>
+<label>City</label><input name="city" required>
+<label th:if="${type=='supplier'}">Sector</label><input th:if="${type=='supplier'}" name="sector" placeholder="Fashion / Fish / Food...">
+<label th:if="${type!='supplier'}">Country</label><input th:if="${type!='supplier'}" name="country">
+<label>Set password</label><input name="password" type="password" required minlength="6">
+<button class="btn">Create account</button></form></div></div></body></html>
